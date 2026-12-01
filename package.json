@@ -1,0 +1,266 @@
+{
+  "name": "mu-buttons",
+  "displayName": "Python Mode Buttons",
+  "icon": "icon.png",
+  "publisher": "DAFPlayer2016",
+  "version": "0.2.0",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "icons": {
+      "mu-mode-icon": {
+        "description": "Python Mode Icon",
+        "default": {
+          "fontPath": "./icomoon.woff",
+          "fontCharacter": "\\e900"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "mu.mode",
+        "title": "Mode",
+        "icon": "$(mu-mode-icon)"
+      },
+      {
+        "command": "mu.new",
+        "title": "New",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "mu.load",
+        "title": "Load",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "mu.save",
+        "title": "Save",
+        "icon": "$(save)"
+      },
+      {
+        "command": "mu.run",
+        "title": "Run",
+        "icon": "$(play)"
+      },
+      {
+        "command": "mu.stop",
+        "title": "Stop",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "mu.debug",
+        "title": "Debug",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "mu.repl",
+        "title": "REPL",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "mu.plotter",
+        "title": "Plotter",
+        "icon": "$(graph-line)"
+      },
+      {
+        "command": "mu.pgzPlay",
+        "title": "Play",
+        "icon": "$(play-circle)"
+      },
+      {
+        "command": "mu.pgzImages",
+        "title": "Images",
+        "icon": "$(file-media)"
+      },
+      {
+        "command": "mu.pgzSounds",
+        "title": "Sounds",
+        "icon": "$(unmute)"
+      },
+      {
+        "command": "mu.pgzMusic",
+        "title": "Music",
+        "icon": "$(music)"
+      },
+      {
+        "command": "mu.pgzFonts",
+        "title": "Fonts",
+        "icon": "$(symbol-text)"
+      },
+      {
+        "command": "mu.mbFlash",
+        "title": "Flash",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "mu.mbFiles",
+        "title": "Files",
+        "icon": "$(files)"
+      },
+      {
+        "command": "mu.cpSerial",
+        "title": "Serial",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "mu.zoomIn",
+        "title": "Zoom-in",
+        "icon": "$(zoom-in)"
+      },
+      {
+        "command": "mu.zoomOut",
+        "title": "Zoom-out",
+        "icon": "$(zoom-out)"
+      },
+      {
+        "command": "mu.theme",
+        "title": "Theme",
+        "icon": "$(color-mode)"
+      },
+      {
+        "command": "mu.check",
+        "title": "Check",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "mu.help",
+        "title": "Help",
+        "icon": "$(question)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mu.mode",
+          "group": "navigation@1",
+          "when": "editorLangId == python || resourceExtname == .py || resourceScheme == untitled"
+        },
+        {
+          "command": "mu.new",
+          "group": "navigation@2",
+          "when": "editorLangId == python || resourceExtname == .py || resourceScheme == untitled"
+        },
+        {
+          "command": "mu.load",
+          "group": "navigation@3",
+          "when": "editorLangId == python || resourceExtname == .py || resourceScheme == untitled"
+        },
+        {
+          "command": "mu.save",
+          "group": "navigation@4",
+          "when": "editorLangId == python || resourceExtname == .py || resourceScheme == untitled"
+        },
+        {
+          "command": "mu.run",
+          "group": "navigation@5",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'python3' && !mu.isRunning"
+        },
+        {
+          "command": "mu.pgzPlay",
+          "group": "navigation@5",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'pygamezero' && !mu.isRunning"
+        },
+        {
+          "command": "mu.stop",
+          "group": "navigation@5",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.isRunning"
+        },
+        {
+          "command": "mu.debug",
+          "group": "navigation@6",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'python3'"
+        },
+        {
+          "command": "mu.repl",
+          "group": "navigation@7",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'python3'"
+        },
+        {
+          "command": "mu.plotter",
+          "group": "navigation@8",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'python3'"
+        },
+        {
+          "command": "mu.pgzImages",
+          "group": "navigation@6",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'pygamezero'"
+        },
+        {
+          "command": "mu.pgzSounds",
+          "group": "navigation@7",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'pygamezero'"
+        },
+        {
+          "command": "mu.pgzMusic",
+          "group": "navigation@8",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'pygamezero'"
+        },
+        {
+          "command": "mu.pgzFonts",
+          "group": "navigation@9",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'pygamezero'"
+        },
+        {
+          "command": "mu.mbFlash",
+          "group": "navigation@5",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'microbit'"
+        },
+        {
+          "command": "mu.mbFiles",
+          "group": "navigation@6",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'microbit'"
+        },
+        {
+          "command": "mu.repl",
+          "group": "navigation@7",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'microbit'"
+        },
+        {
+          "command": "mu.plotter",
+          "group": "navigation@8",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'microbit'"
+        },
+        {
+          "command": "mu.cpSerial",
+          "group": "navigation@5",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'circuitpython'"
+        },
+        {
+          "command": "mu.plotter",
+          "group": "navigation@6",
+          "when": "(editorLangId == python || resourceExtname == .py || resourceScheme == untitled) && mu.currentMode == 'circuitpython'"
+        },
+        {
+          "command": "mu.zoomIn",
+          "group": "navigation@10",
+          "when": "editorLangId == python || resourceExtname == .py || resourceScheme == untitled"
+        },
+        {
+          "command": "mu.zoomOut",
+          "group": "navigation@11",
+          "when": "editorLangId == python || resourceExtname == .py || resourceScheme == untitled"
+        },
+        {
+          "command": "mu.theme",
+          "group": "navigation@12",
+          "when": "editorLangId == python || resourceExtname == .py || resourceScheme == untitled"
+        },
+        {
+          "command": "mu.check",
+          "group": "navigation@13",
+          "when": "editorLangId == python || resourceExtname == .py || resourceScheme == untitled"
+        },
+        {
+          "command": "mu.help",
+          "group": "navigation@14",
+          "when": "editorLangId == python || resourceExtname == .py || resourceScheme == untitled"
+        }
+      ]
+    }
+  }
+}
